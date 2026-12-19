@@ -59,8 +59,9 @@ def synth_voice(
     of the next note); the ground-truth note covers the note's full duration.
     """
     rng = np.random.default_rng(seed)
-    total = int(sum(d for _, d in notes) * sr)
+    total = sum(int(d * sr) for _, d in notes)
     cents = np.full(total, np.nan)
+    dips = np.ones(total)
     truth: list[TrueNote] = []
     pos = 0
     prev: int | None = None
@@ -68,9 +69,12 @@ def synth_voice(
         n = int(dur * sr)
         if semi is not None:
             seg = np.full(n, semi * 100.0)
-            if prev is not None:
+            if prev is not None and prev != semi:
                 g = min(int(glide_s * sr), n // 3)
                 seg[:g] = np.linspace(prev * 100.0, semi * 100.0, g)
+            elif prev == semi:  # same swara sung again: a short loudness dip (re-attack)
+                d = int(0.06 * sr)
+                dips[pos:pos + d] = np.minimum(dips[pos:pos + d], np.abs(np.linspace(-1, 1, d)) * 0.9 + 0.05)
             cents[pos:pos + n] = seg
             truth.append(TrueNote(pos / sr, (pos + n) / sr, semi))
         prev = semi
@@ -83,7 +87,7 @@ def synth_voice(
     y = _harmonic(phase, wave=wave)
     env = voiced.astype(float)
     k = int(0.01 * sr)  # 10 ms fades at note boundaries to avoid clicks
-    env = np.convolve(env, np.ones(k) / k, mode="same")
+    env = np.convolve(env, np.ones(k) / k, mode="same") * dips
     y = amp * y / (np.abs(y).max() or 1) * env
     y += rng.normal(0, 1e-4, total)  # tiny noise floor
     return y.astype(np.float32), truth

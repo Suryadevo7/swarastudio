@@ -1,10 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
 import { NavLink, Route, Routes, useParams } from "react-router";
 import { ErrorBox } from "../components/ui";
 import { formatTime, get, type Song } from "../lib/api";
 import KaraokeTab from "./KaraokeTab";
 import KeyTab from "./KeyTab";
 import StemsTab from "./StemsTab";
+
+const SheetTab = lazy(() => import("./SheetTab"));
 
 const TABS = [
   { path: "", label: "🎚 Stems" },
@@ -43,6 +46,7 @@ export default function SongPage() {
         <Route index element={<StemsTab song={song} />} />
         <Route path="key" element={<KeyTab song={song} />} />
         <Route path="karaoke" element={<KaraokeTab song={song} />} />
+        <Route path="sheet" element={<Suspense fallback={<p>Loading…</p>}><SheetTab song={song} /></Suspense>} />
         <Route path="*" element={<p>Coming soon.</p>} />
       </Routes>
     </div>

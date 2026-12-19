@@ -91,7 +91,7 @@ targets, one primary action per screen.
 | soundfile | 0.14.0 | ✅ |
 | audio-separator[cpu\|gpu] | 0.49.1 | ✅ model list works; extras chosen by setup per machine |
 | onnxruntime | 1.32.0 | ✅ |
-| torch | 2.16.0 | ✅ (PyPI build = CUDA 13 on Linux, MPS on macOS; CPU index for CPU-only Linux/WSL) |
+| torch / torchvision | **2.14.1 / 0.29.2** | ✅ pinned pair (torchvision lags torch; 2.16 broke real separation). CPU index for the `cpu` extra |
 | torchcrepe | 0.0.24 | ✅ 440 Hz tone → 441.4 Hz (tiny model) |
 | torchaudio | **excluded** | see §3 |
 | ~~pyrubberband~~ | dropped | we call the `rubberband` CLI 3.x directly (pitch+tempo in one pass) |

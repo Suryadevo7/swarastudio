@@ -40,6 +40,9 @@ were made. Update it whenever a decision changes.
 - **torchaudio is excluded** (uv `override-dependencies`); `audio/f0.py` installs an empty stub module
   before importing torchcrepe. Reason: torchaudio 2.11 doesn't load with torch 2.16, and torchcrepe only
   uses it for file loading, which we don't use.
+- **torch 2.14.x + torchvision 0.29.x** (not torch 2.16): torchvision (pulled in by audio-separator via onnx2torch)
+  lags torch; its newest build (0.29.2) is compiled against torch 2.14 and fails with newer torch
+  (`torchvision::nms does not exist`). Both come from the PyTorch CPU index for the `cpu` extra.
 - **resampy 0.4.3** in the basic-pitch venv (0.4.2 needs the removed `pkg_resources`).
 - **Separation**: audio-separator. Default 2-stem `vocals_mel_band_roformer.ckpt`; fast `UVR-MDX-NET-Voc_FT.onnx`;
   4-stem `htdemucs_ft.yaml`. All configurable in `core/config.py` / env.
@@ -51,6 +54,11 @@ were made. Update it whenever a decision changes.
 - **PDF**: fpdf2 + uharfbuzz text shaping + Noto fonts; staff pages via Verovio SVG → resvg PNG;
   MuseScore CLI used instead if found on PATH.
 - **Score transposition**: server-side with music21 (open-source OSMD has no reliable transpose).
+- **Segmentation**: one generic module for Western (12-TET grid, tuning offset removed) and swaras (Sa grid,
+  raga subset). Loudness dips (<50% of both neighbours) split re-sung notes; short touches of the neighbouring
+  pitches during a continuous oscillation are absorbed into a gamaka; glides attach to the preceding note.
+- **Verovio**: always `toolkit(False)` + explicit `setResourcePath` (default lookup failed intermittently).
+  Tempo is written as words ("Tempo 120 BPM") because resvg lacks the SMuFL text font.
 - **TypeScript 6.0.x** (typescript-eslint doesn't support TS 7 yet).
 
 ## Licences to keep in the README

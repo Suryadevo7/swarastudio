@@ -26,13 +26,28 @@ class F0Track:
     f0: np.ndarray  # Hz, NaN where unvoiced
     periodicity: np.ndarray  # 0..1 voicing confidence
     method: str
+    energy: np.ndarray | None = None  # RMS loudness per frame (for re-attack / dip detection)
 
     def to_npz(self) -> dict[str, np.ndarray]:
-        return {"times": self.times, "f0": self.f0, "periodicity": self.periodicity, "method": np.array(self.method)}
+        d = {"times": self.times, "f0": self.f0, "periodicity": self.periodicity, "method": np.array(self.method)}
+        if self.energy is not None:
+            d["energy"] = self.energy
+        return d
 
     @classmethod
     def from_npz(cls, d: dict) -> F0Track:
-        return cls(d["times"], d["f0"], d["periodicity"], str(d["method"]))
+        return cls(d["times"], d["f0"], d["periodicity"], str(d["method"]), d.get("energy"))
+
+
+def frame_energy(y: np.ndarray, sr: int, n_frames: int) -> np.ndarray:
+    """RMS loudness at the 10 ms f0 hop (centred 20 ms windows), length n_frames."""
+    hop = int(round(sr * HOP_S))
+    win = 2 * hop
+    pad = np.pad(y.astype(np.float64), (win // 2, win))
+    sq = np.concatenate([[0.0], np.cumsum(pad ** 2)])
+    starts = np.arange(n_frames) * hop
+    ends = np.minimum(starts + win, len(pad))
+    return np.sqrt((sq[ends] - sq[starts]) / win)
 
 
 def _import_torchcrepe() -> types.ModuleType:
@@ -105,9 +120,13 @@ def track(y: np.ndarray, sr: int, method: str = "crepe", model: str | None = Non
     """Track f0 of mono audio `y` (method 'crepe' with model 'full'|'tiny', or 'pyin'). Falls back to pyin."""
     if y.ndim == 2:
         y = y.mean(axis=1)
+    tr: F0Track | None = None
     if method == "crepe":
         try:
-            return crepe_f0(y, sr, model=model, progress=progress)
+            tr = crepe_f0(y, sr, model=model, progress=progress)
         except Exception as exc:
             log.warning("torchcrepe failed (%s); falling back to pyin", exc)
-    return pyin_f0(y, sr)
+    if tr is None:
+        tr = pyin_f0(y, sr)
+    tr.energy = frame_energy(y, sr, len(tr.f0))
+    return tr
