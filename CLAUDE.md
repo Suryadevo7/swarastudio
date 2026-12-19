@@ -55,3 +55,11 @@ were made. Update it whenever a decision changes.
 Essentia (AGPL-3.0), pedalboard and Rubber Band (GPL), audio-separator (MIT), basic-pitch (Apache-2.0),
 torchcrepe (MIT), music21 (BSD), verovio (LGPL-3.0), fpdf2 (LGPL-3.0), OSMD (BSD-3), Noto fonts (OFL).
 Separation model weights have mixed or unclear licences: personal local use only, never committed.
+
+## Measured performance (4-core CPU, no GPU, 2026-12-19)
+- Separation real-time factor: RoFormer 2stem ≈ 2.75× (4-min song ≈ 11 min), MDX-Net fast ≈ 0.9×.
+  Used for the UI time estimates in `api/stems.py` (GPU values are guesses until measured).
+- Separation runs in 30 s chunks with 2 s linear crossfades (`separate_numpy`), so progress is real
+  and memory is bounded. audio-separator's per-chunk normalisation is limited to clipping only.
+- Mixer timeline is a custom canvas (wavesurfer.js is bound to one media element; we play N stems
+  sample-synced through Web Audio). wavesurfer.js is used for static waveforms. Phones decode at 24 kHz to save memory.

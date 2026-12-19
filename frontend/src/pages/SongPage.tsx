@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { NavLink, Route, Routes, useParams } from "react-router";
 import { ErrorBox } from "../components/ui";
 import { formatTime, get, type Song } from "../lib/api";
+import StemsTab from "./StemsTab";
 
 const TABS = [
   { path: "", label: "🎚 Stems" },
@@ -37,7 +38,7 @@ export default function SongPage() {
         ))}
       </nav>
       <Routes>
-        <Route index element={<p>Stems: coming in Phase 1.</p>} />
+        <Route index element={<StemsTab song={song} />} />
         <Route path="*" element={<p>Coming soon.</p>} />
       </Routes>
     </div>
