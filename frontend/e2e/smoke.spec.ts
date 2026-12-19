@@ -25,3 +25,43 @@ test("upload → separate stems → mixer plays", async ({ page }) => {
   expect(t).toMatch(/^0:0[0-9] \/ 0:08$/);
   await page.getByRole("button", { name: "Pause" }).click();
 });
+
+test("upload → stems → karaoke export (MP3 download)", async ({ page }) => {
+  await uploadAndOpen(page);
+  await page.getByRole("link", { name: "🎤 Karaoke" }).click();
+  const best = page.getByRole("button", { name: /Voice \+ Music \(best quality\)/ });
+  await expect(best.or(page.getByText("Done. The music without the voice is ready."))).toBeVisible();
+  if (await best.isVisible()) await best.click();
+  await expect(page.getByText("Done. The music without the voice is ready.")).toBeVisible({ timeout: 60_000 });
+  await page.getByRole("button", { name: "Higher" }).click();
+  await page.getByRole("button", { name: "Higher" }).click();
+  await expect(page.getByText("Up 2", { exact: true })).toBeVisible();
+  await page.getByRole("slider", { name: "Guide voice" }).fill("10");
+  await page.getByRole("button", { name: /Make karaoke/ }).click();
+  const link = page.getByTestId("karaoke-download");
+  await expect(link).toBeVisible({ timeout: 90_000 });
+  const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
+  expect(download.suggestedFilename()).toMatch(/\.mp3$/);
+  const size = (await (await download.createReadStream()).toArray()).reduce((a, b) => a + b.length, 0);
+  expect(size).toBeGreaterThan(100_000);
+});
+
+test("lyrics: paste and tap to sync", async ({ page }) => {
+  await uploadAndOpen(page);
+  await page.getByRole("link", { name: "🎤 Karaoke" }).click();
+  const box = page.getByRole("textbox", { name: "Lyrics" });
+  await expect(box.or(page.getByRole("button", { name: /Tap to sync/ }))).toBeVisible();
+  if (await box.isVisible()) {
+    await box.fill("First line\nSecond line");
+    await page.getByRole("button", { name: "Save lyrics" }).click();
+  }
+  await page.getByRole("button", { name: /Tap to sync/ }).click();
+  await page.getByRole("button", { name: "Play" }).click();
+  await page.waitForTimeout(700);
+  await page.getByTestId("tap").click();
+  await page.waitForTimeout(700);
+  await page.getByTestId("tap").click();
+  await expect(page.getByText("All done! 🎉")).toBeVisible();
+  const lrc = await page.request.get(page.url().replace(/\/song\/([^/]+).*/, "/api/songs/$1/lyrics.lrc"));
+  expect(await lrc.text()).toMatch(/\[00:0\d\.\d\d\]Second line/);
+});

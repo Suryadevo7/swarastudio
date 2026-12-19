@@ -12,7 +12,8 @@ were made. Update it whenever a decision changes.
 - `make lint`: ruff + mypy + eslint
 
 ## Conventions
-- Python 3.11, uv only (`uv add`, `uv run`). Type hints on everything, docstrings on public functions.
+- Python 3.11, uv only. **Run Python via `scripts/uvrun …` (or make targets), never plain `uv run`**: plain
+  `uv run` re-syncs without the torch extra recorded in `backend/.uv-extra` (cpu|gpu) and swaps the torch build. Type hints on everything, docstrings on public functions.
 - DSP and music theory are **pure functions** (numpy arrays/floats in, dataclasses out) in
   `audio/` and `transcription/`; no I/O, DB or FastAPI imports there except in thin `*_job` wrappers.
 - Pydantic v2 schemas in `schemas/`; SQLModel tables in `core/db.py`.

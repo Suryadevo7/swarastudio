@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 
 from app import __version__, tasks  # noqa: F401  (registers job handlers)
-from app.api import jobs, key, songs, stems, system
+from app.api import jobs, karaoke, key, songs, stems, system
 from app.core.config import REPO_ROOT, get_settings
 from app.core.db import get_engine
 from app.core.errors import SwaraError, friendly
@@ -31,7 +31,7 @@ async def any_error(_: Request, exc: Exception) -> JSONResponse:
     return JSONResponse({"error": err.code, "message": err.message}, status_code=err.status)
 
 
-for r in (system.router, songs.router, jobs.router, stems.router, key.router):
+for r in (system.router, songs.router, jobs.router, stems.router, key.router, karaoke.router):
     app.include_router(r)
 
 get_settings()  # create data dirs

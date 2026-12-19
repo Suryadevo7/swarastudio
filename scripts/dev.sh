@@ -7,8 +7,8 @@ cleanup() { kill "${pids[@]}" 2>/dev/null || true; wait 2>/dev/null || true; }
 trap cleanup EXIT INT TERM
 
 RELOAD=$([ "${SERVE:-0}" = "1" ] && echo "" || echo "--reload")
-(cd backend && exec uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 $RELOAD) & pids+=($!)
-(cd backend && exec uv run huey_consumer app.tasks.huey -w 1 -k thread -q) & pids+=($!)
+(cd backend && exec ../scripts/uvrun uvicorn app.main:app --host 0.0.0.0 --port 8000 $RELOAD) & pids+=($!)
+(cd backend && exec ../scripts/uvrun huey_consumer app.tasks.huey -w 1 -k thread -q) & pids+=($!)
 if [ "${SERVE:-0}" != "1" ]; then
   (cd frontend && exec npx vite --host) & pids+=($!)
   URL_PORT=5173

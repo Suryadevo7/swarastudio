@@ -21,6 +21,7 @@ if [ "${SWARA_GPU:-auto}" = "1" ] || { [ "${SWARA_GPU:-auto}" = "auto" ] && comm
 fi
 say "Python env (backend/.venv, Python 3.11, torch build: $EXTRA)"
 (cd backend && uv sync --python 3.11 --extra "$EXTRA")
+echo "$EXTRA" > backend/.uv-extra
 
 say "Isolated basic-pitch env (.venvs/basic-pitch)"
 if [ ! -x .venvs/basic-pitch/bin/python ] && [ ! -x .venvs/basic-pitch/Scripts/python.exe ]; then
@@ -33,6 +34,6 @@ say "Frontend (npm)"
 (cd frontend && npm install --no-fund --no-audit)
 
 say "Synthetic test audio"
-(cd backend && uv run python ../scripts/make_test_audio.py)
+(cd backend && ../scripts/uvrun python ../scripts/make_test_audio.py)
 
 say "Done. Next: 'make models' (downloads ~1.3 GB once) then 'make dev'"

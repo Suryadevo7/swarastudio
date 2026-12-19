@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# `uv run` with the torch build chosen at setup (cpu|gpu). Plain `uv run` would re-sync without the
+# extra and swap the torch build. Usage: scripts/uvrun <command...>   (run from backend/)
+here="$(cd "$(dirname "$0")/../backend" && pwd)"
+extra="$(cat "$here/.uv-extra" 2>/dev/null || echo cpu)"
+exec uv run --project "$here" --extra "$extra" "$@"

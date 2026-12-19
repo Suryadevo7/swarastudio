@@ -47,3 +47,19 @@ def uploaded(client: TestClient, wav_file: Path) -> dict:
 def tone(freq: float, seconds: float = 2.0, sr: int = 44100) -> np.ndarray:
     t = np.arange(int(seconds * sr)) / sr
     return (0.5 * np.sin(2 * np.pi * freq * t)).astype(np.float32)
+
+
+@pytest.fixture
+def fresh_song(client: TestClient, tmp_path: Path) -> dict:
+    """A newly uploaded unique song (no stems or analysis yet)."""
+    import uuid
+
+    import make_test_audio as mta
+
+    y = mta.song_mix(seconds=2.0) + np.random.default_rng(uuid.uuid4().int % 2**32).normal(0, 1e-3, (88200, 2))
+    p = tmp_path / "fresh.wav"
+    sf.write(p, y.astype(np.float32), mta.SR)
+    with open(p, "rb") as f:
+        r = client.post("/api/songs", files={"file": ("fresh.wav", f, "audio/wav")})
+    assert r.status_code == 200, r.text
+    return r.json()

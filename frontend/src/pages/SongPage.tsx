@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { NavLink, Route, Routes, useParams } from "react-router";
 import { ErrorBox } from "../components/ui";
 import { formatTime, get, type Song } from "../lib/api";
+import KaraokeTab from "./KaraokeTab";
 import KeyTab from "./KeyTab";
 import StemsTab from "./StemsTab";
 
@@ -41,6 +42,7 @@ export default function SongPage() {
       <Routes>
         <Route index element={<StemsTab song={song} />} />
         <Route path="key" element={<KeyTab song={song} />} />
+        <Route path="karaoke" element={<KaraokeTab song={song} />} />
         <Route path="*" element={<p>Coming soon.</p>} />
       </Routes>
     </div>
