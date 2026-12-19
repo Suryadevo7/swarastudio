@@ -94,7 +94,7 @@ targets, one primary action per screen.
 | torch | 2.16.0 | ✅ (PyPI build = CUDA 13 on Linux, MPS on macOS; CPU index for CPU-only Linux/WSL) |
 | torchcrepe | 0.0.24 | ✅ 440 Hz tone → 441.4 Hz (tiny model) |
 | torchaudio | **excluded** | see §3 |
-| pyrubberband | 0.4.0 | ✅ needs `rubberband` CLI 3.x (verified 3.3.0) |
+| ~~pyrubberband~~ | dropped | we call the `rubberband` CLI 3.x directly (pitch+tempo in one pass) |
 | pedalboard | 0.9.26 | ✅ proposed fallback, bundles Rubber Band (see §4) |
 | essentia | 2.1b6.dev1389 | ✅ cp311 wheels: Linux x86_64, macOS x86_64/arm64. **No Windows, no Linux arm64.** Optional extra. |
 | music21 | 10.5.2 | ✅ |

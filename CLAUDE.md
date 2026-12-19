@@ -42,8 +42,9 @@ were made. Update it whenever a decision changes.
 - **resampy 0.4.3** in the basic-pitch venv (0.4.2 needs the removed `pkg_resources`).
 - **Separation**: audio-separator. Default 2-stem `vocals_mel_band_roformer.ckpt`; fast `UVR-MDX-NET-Voc_FT.onnx`;
   4-stem `htdemucs_ft.yaml`. All configurable in `core/config.py` / env.
-- **Pitch/tempo chain**: rubberband CLI (pyrubberband, `--fine`, `--formant` for vocals) → pedalboard
-  (bundled Rubber Band) → librosa with a visible warning. *(pedalboard pending user approval.)*
+- **Pitch/tempo chain**: rubberband CLI called directly (`--fine` R3, `--formant` for vocals, pitch `-p` and
+  tempo `-T` in ONE pass) → pedalboard (bundled Rubber Band, approved) → librosa with a visible warning.
+  pyrubberband was dropped: it can't do pitch + tempo in a single pass (two passes lose quality).
 - **Tonic**: Essentia TonicIndianArtMusic (optional extra, not on Windows) + histogram fallback;
   confidence is our own score (Essentia returns none).
 - **PDF**: fpdf2 + uharfbuzz text shaping + Noto fonts; staff pages via Verovio SVG → resvg PNG;
@@ -56,7 +57,14 @@ Essentia (AGPL-3.0), pedalboard and Rubber Band (GPL), audio-separator (MIT), ba
 torchcrepe (MIT), music21 (BSD), verovio (LGPL-3.0), fpdf2 (LGPL-3.0), OSMD (BSD-3), Noto fonts (OFL).
 Separation model weights have mixed or unclear licences: personal local use only, never committed.
 
+- **Pitch (f0)**: torchcrepe ships only `full` and `tiny`. Default `full` (spec); `SWARA_CREPE_MODEL=tiny`
+  or the per-request "Quick draft" option for slow CPUs. Tests use tiny. Processed in 60 s chunks for progress.
+- **Tonic confidence**: Essentia + histogram agree within 30 cents → High (≥0.85); Essentia only → Medium (0.6);
+  histogram only → 0.3 + 0.5·salience. Histogram picks Sa's octave so the melody median sits ~500 cents above Sa.
+- **Western key from audio**: Krumhansl–Schmuckler on a CQT chromagram (music21 is used for scores, Phase 4).
+
 ## Measured performance (4-core CPU, no GPU, 2026-12-19)
+- torchcrepe CPU real-time factor: full ≈ 1.67×, tiny ≈ 0.2×; pyin ≈ 0.54×.
 - Separation real-time factor: RoFormer 2stem ≈ 2.75× (4-min song ≈ 11 min), MDX-Net fast ≈ 0.9×.
   Used for the UI time estimates in `api/stems.py` (GPU values are guesses until measured).
 - Separation runs in 30 s chunks with 2 s linear crossfades (`separate_numpy`), so progress is real

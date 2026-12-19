@@ -127,9 +127,8 @@ dependencies = [
     { name = "scipy" },
     { name = "six" },
     { name = "soundfile" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-swarastudio-gpu' or extra != 'extra-11-swarastudio-cpu'" },
-    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
     { name = "tqdm" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/3e/ee/167ed7ee5e7dd64e7702b157bdbcc6c0b6619383518d07c4a2943ec6cad9/audio_separator-0.49.1.tar.gz", hash = "sha256:df52cb60887d2debfe6171d1fd3c817ebc3d48985b2338ed2902820ab4d4ba85", size = 384587, upload-time = "2026-12-01T05:18:39.067Z" }
@@ -403,9 +402,8 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cython" },
     { name = "numpy" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-swarastudio-gpu' or extra != 'extra-11-swarastudio-cpu'" },
-    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/5a/fd/4c58807bf855c5929ffa6da55f26dd6b9ae462a4193f5e09cc49fbbfd451/diffq-0.2.4.tar.gz", hash = "sha256:049064861e974ebf00d0badab8b324c775037371419eda3150985b9d477b5bd2", size = 157139, upload-time = "2023-05-05T12:39:43.089Z" }
 
@@ -657,9 +655,8 @@ name = "julius"
 version = "0.2.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-swarastudio-gpu' or extra != 'extra-11-swarastudio-cpu'" },
-    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/1d/c6/5c2aea2b11ead1680bb5b17c996def31f8ccade471cada37cdb93855e06f/julius-0.2.8.tar.gz", hash = "sha256:d691e651200930affea4f6c849c26e95fec846087281ae3d1a7757eac90253d5", size = 48081, upload-time = "2026-06-03T16:05:34.52Z" }
 wheels = [
@@ -1210,9 +1207,8 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
     { name = "onnx-weekly" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-swarastudio-gpu' or extra != 'extra-11-swarastudio-cpu'" },
-    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
     { name = "torchvision" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/1e/bb/6301c1ea4c8f8859aff60d2d58a038fd68f9cdb507d1c60776d4e3b93b1f/onnx2torch_py313-1.6.0.tar.gz", hash = "sha256:d27b54c7e170f12ad252fe186e6cab8f3cade8ee4e596682acc5a3afddadb753", size = 49594, upload-time = "2025-04-11T03:52:32.88Z" }
@@ -1486,19 +1482,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pyrubberband"
-version = "0.4.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "numpy" },
-    { name = "soundfile" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/b4/5f/e4e737a216c9327931cdee8ca2194c916ee8a1748a8c7c80d5d5a8368d81/pyrubberband-0.4.0.tar.gz", hash = "sha256:74707ec8ca6c6234e84ad2d9a4aa5c08a62fcfd83da011d535d41f4388ac49f7", size = 6416, upload-time = "2024-09-30T17:53:00.796Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/d8/88/238aa67e353012d8dd999372aedada3f627bc9895d5d2a5305e7ffb1affd/pyrubberband-0.4.0-py3-none-any.whl", hash = "sha256:0a803191f38debbbdfd9135939c1f75999e98511f19867d357b84e191f139ca9", size = 4798, upload-time = "2024-09-30T17:52:59.621Z" },
-]
-
-[[package]]
 name = "pytest"
 version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1645,9 +1628,8 @@ version = "0.6.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "einops" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-swarastudio-gpu' or extra != 'extra-11-swarastudio-cpu'" },
-    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/99/7e/8dbb4a950a99ec2f459ec1eb73818c519b56a1fee8a9a98f7a57460a0d5a/rotary_embedding_torch-0.6.5.tar.gz", hash = "sha256:a3623274c559e0215922edc7cd14068d5a64dea1ca469e1ecd642b293ee8af78", size = 7114, upload-time = "2024-08-20T20:52:44.155Z" }
 wheels = [
@@ -1860,15 +1842,13 @@ dependencies = [
     { name = "pretty-midi" },
     { name = "pydantic" },
     { name = "pyloudnorm" },
-    { name = "pyrubberband" },
     { name = "python-multipart" },
     { name = "resvg-py" },
     { name = "scipy" },
     { name = "soundfile" },
     { name = "sqlmodel" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-swarastudio-gpu' or extra != 'extra-11-swarastudio-cpu'" },
-    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
     { name = "torchcrepe" },
     { name = "uharfbuzz" },
     { name = "uvicorn", extra = ["standard"] },
@@ -1878,8 +1858,8 @@ dependencies = [
 [package.optional-dependencies]
 cpu = [
     { name = "onnxruntime" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
 ]
 gpu = [
     { name = "onnxruntime-gpu" },
@@ -1910,7 +1890,6 @@ requires-dist = [
     { name = "pretty-midi", specifier = ">=0.2.11" },
     { name = "pydantic", specifier = ">=2.14" },
     { name = "pyloudnorm", specifier = ">=0.2.0" },
-    { name = "pyrubberband", specifier = ">=0.4.0" },
     { name = "python-multipart", specifier = ">=0.0.37" },
     { name = "resvg-py", specifier = ">=0.5" },
     { name = "scipy", specifier = ">=1.17,<1.18" },
@@ -1959,48 +1938,32 @@ wheels = [
 [[package]]
 name = "torch"
 version = "2.16.0"
-source = { registry = "https://download.pytorch.org/whl/cpu" }
-resolution-markers = [
-    "platform_machine == 'arm64' and sys_platform == 'darwin'",
-]
-dependencies = [
-    { name = "filelock", marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "fsspec", marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "jinja2", marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "networkx", marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "setuptools", marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "sympy", marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "typing-extensions", marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-]
-wheels = [
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0-cp311-cp311-macosx_14_0_arm64.whl", hash = "sha256:2682f1f53a707df9cbe12c9e0be89c91a005cb64a5a28148cc27413b3f45ad7a", upload-time = "2026-12-16T14:39:07Z" },
-]
-
-[[package]]
-name = "torch"
-version = "2.16.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "platform_machine == 'arm64' and sys_platform == 'darwin'",
-    "platform_machine != 'arm64' or sys_platform != 'darwin'",
+    "platform_machine == 'arm64' and sys_platform == 'darwin' and extra != 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu'",
+    "(platform_machine != 'arm64' and extra != 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra != 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')",
+    "platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra != 'extra-11-swarastudio-gpu'",
+    "platform_machine != 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra != 'extra-11-swarastudio-gpu'",
+    "platform_machine == 'arm64' and sys_platform == 'darwin' and extra != 'extra-11-swarastudio-cpu' and extra != 'extra-11-swarastudio-gpu'",
+    "(platform_machine != 'arm64' and extra != 'extra-11-swarastudio-cpu' and extra != 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra != 'extra-11-swarastudio-cpu' and extra != 'extra-11-swarastudio-gpu')",
 ]
 dependencies = [
     { name = "cuda-bindings", marker = "(sys_platform == 'linux' and extra != 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
     { name = "cuda-toolkit", extra = ["cudart", "cufft", "cufile", "cupti", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra != 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "filelock" },
-    { name = "fsspec" },
-    { name = "jinja2" },
-    { name = "networkx" },
+    { name = "filelock", marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "fsspec", marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "jinja2", marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "networkx", marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
     { name = "nvidia-cublas", marker = "(sys_platform == 'linux' and extra != 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
     { name = "nvidia-cudnn-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
     { name = "nvidia-cusolver", marker = "(sys_platform == 'linux' and extra != 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
     { name = "nvidia-cusparselt-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
     { name = "nvidia-nccl-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
     { name = "nvidia-nvshmem-cu13", marker = "(sys_platform == 'linux' and extra != 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "setuptools" },
-    { name = "sympy" },
+    { name = "setuptools", marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "sympy", marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
     { name = "triton", marker = "(sys_platform == 'linux' and extra != 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "typing-extensions" },
+    { name = "typing-extensions", marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/3a/6c/7d60b87c9cf5cfe786945f9b235f8bc3e5b4156fe8634202392edb4558b7/torch-2.16.0-cp311-cp311-macosx_14_0_arm64.whl", hash = "sha256:2682f1f53a707df9cbe12c9e0be89c91a005cb64a5a28148cc27413b3f45ad7a", size = 124981416, upload-time = "2026-12-17T15:29:08.554Z" },
@@ -2015,16 +1978,15 @@ version = "2.16.0+cpu"
 source = { registry = "https://download.pytorch.org/whl/cpu" }
 resolution-markers = [
     "sys_platform != 'darwin'",
-    "platform_machine != 'arm64' and sys_platform == 'darwin'",
 ]
 dependencies = [
-    { name = "filelock", marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "fsspec", marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "jinja2", marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "networkx", marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "setuptools", marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "sympy", marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "typing-extensions", marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "filelock", marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "fsspec", marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "jinja2", marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "networkx", marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "setuptools", marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "sympy", marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "typing-extensions", marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
 ]
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp311-cp311-linux_s390x.whl", hash = "sha256:adb40718a8adf3501cd803985fe3839727f06b3e52783be6e522261aed9741ff", upload-time = "2026-12-16T14:40:05Z" },
@@ -2039,7 +2001,7 @@ name = "torchaudio"
 version = "2.11.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-swarastudio-gpu' or extra != 'extra-11-swarastudio-cpu'" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "(platform_machine != 'arm64' and extra != 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra != 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
     { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
 ]
 wheels = [
@@ -2057,9 +2019,8 @@ dependencies = [
     { name = "librosa" },
     { name = "resampy" },
     { name = "scipy" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-swarastudio-gpu' or extra != 'extra-11-swarastudio-cpu'" },
-    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
     { name = "torchaudio", marker = "sys_platform == 'never' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
     { name = "tqdm" },
 ]
@@ -2075,9 +2036,8 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
     { name = "pillow" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'arm64' and sys_platform == 'darwin' and extra == 'extra-11-swarastudio-cpu') or (platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-11-swarastudio-gpu' or extra != 'extra-11-swarastudio-cpu'" },
-    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'arm64' and extra == 'extra-11-swarastudio-cpu') or (sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or extra != 'extra-11-swarastudio-cpu' or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform != 'darwin' and extra == 'extra-11-swarastudio-cpu') or (extra == 'extra-11-swarastudio-cpu' and extra == 'extra-11-swarastudio-gpu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/60/ec/ce97c46e5322b588b95be388f2c21878d014ca20838478e7aab59edd128a/torchvision-0.29.2-py3-none-macosx_14_0_arm64.whl", hash = "sha256:d412494ff011f24c884a3cffd33eba1cb45a0299d4e26c1e175113f9d3b3ebc7", size = 1823414, upload-time = "2026-10-28T15:21:31.892Z" },

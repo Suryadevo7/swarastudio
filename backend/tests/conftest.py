@@ -11,6 +11,7 @@ _TMP = tempfile.mkdtemp(prefix="swara-test-")
 os.environ["SWARA_DATA_DIR"] = _TMP
 os.environ["SWARA_HUEY_IMMEDIATE"] = "1"
 os.environ.setdefault("SWARA_FAKE_MODELS", "1")
+os.environ.setdefault("SWARA_CREPE_MODEL", "tiny")
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 
 import numpy as np  # noqa: E402
