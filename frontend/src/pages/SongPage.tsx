@@ -29,14 +29,14 @@ export default function SongPage() {
         <h1 className="text-2xl font-bold text-brand-700">{song.title}</h1>
         <p className="text-slate-500">{formatTime(song.duration)}</p>
       </div>
-      <nav className="-mx-3 flex gap-2 overflow-x-auto px-3 pb-1">
+      <nav className="flex flex-wrap gap-2" aria-label="Song tools">
         {TABS.map((t) => (
           <NavLink
             key={t.path}
             end
             to={`/song/${id}/${t.path}`}
             className={({ isActive }) =>
-              `min-h-12 shrink-0 rounded-xl px-4 py-3 font-semibold ${isActive ? "bg-brand-600 text-white" : "bg-white text-brand-700"}`
+              `min-h-12 rounded-xl px-3 py-3 font-semibold sm:px-4 ${isActive ? "bg-brand-600 text-white" : "bg-white text-brand-700"}`
             }
           >
             {t.label}

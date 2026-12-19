@@ -97,3 +97,20 @@ test("swaras: write, switch script, correct a swara, download", async ({ page })
   expect(text).toContain("Auto draft");
   expect(text).toContain("||");
 });
+
+test("every page fits the screen width (no sideways scrolling)", async ({ page }) => {
+  await uploadAndOpen(page);
+  const songUrl = page.url().replace(/\/$/, "");
+  const pages = ["/", "/settings", "/models", songUrl, `${songUrl}/key`, `${songUrl}/karaoke`, `${songUrl}/sheet`, `${songUrl}/swaras`];
+  for (const url of pages) {
+    await page.goto(url);
+    await page.waitForLoadState("networkidle");
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, url).toBeLessThanOrEqual(1);
+  }
+  await page.goto("/settings");
+  await page.getByLabel("Script for swaras").selectOption("malayalam");
+  await page.goto(`${songUrl}/swaras`);
+  await page.getByRole("button", { name: /Write the swaras/ }).waitFor();
+  expect(await page.evaluate(() => localStorage.getItem("swaraScript"))).toBe('"malayalam"');
+});

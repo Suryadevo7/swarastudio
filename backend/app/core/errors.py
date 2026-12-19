@@ -50,11 +50,69 @@ def download_failed(detail: str) -> SwaraError:
     )
 
 
+def disk_full() -> SwaraError:
+    return SwaraError(
+        "disk_full",
+        "The computer's disk is full. Delete some songs you no longer need (or free up space) and try again.",
+        507,
+    )
+
+
+def tool_missing(tool: str) -> SwaraError:
+    return SwaraError(
+        "tool_missing",
+        f"A helper program ({tool}) is missing on this computer. Please run the setup again (see the README).",
+        500,
+    )
+
+
+def took_too_long() -> SwaraError:
+    return SwaraError("took_too_long", "This took far too long and was stopped. Please try again, or try a shorter "
+                      "song or the “Fast”/“Quick draft” options.", 504)
+
+
+def busy() -> SwaraError:
+    return SwaraError("busy", "SwaraStudio is busy saving something. Please try again in a moment.", 503)
+
+
+def no_permission() -> SwaraError:
+    return SwaraError("no_permission", "SwaraStudio isn't allowed to save files in its data folder. Please check the "
+                      "folder's permissions (see the README).", 500)
+
+
+_NETWORK_HINTS = ("name resolution", "connection refused", "connection reset", "network is unreachable",
+                  "timed out", "max retries exceeded", "failed to establish", "urlopen error", "ssl")
+_TOOLS = ("ffmpeg", "ffprobe", "rubberband", "mscore", "musescore")
+
+
 def friendly(exc: BaseException) -> SwaraError:
-    """Turn any exception into a SwaraError with a friendly message."""
+    """Turn any exception into a SwaraError with a friendly message and, where possible, a next step."""
+    import errno
+    import subprocess
+    import urllib.error
+
     if isinstance(exc, SwaraError):
         return exc
     text = str(exc).lower()
-    if isinstance(exc, MemoryError) or "out of memory" in text or "cuda error: out of memory" in text:
+    if isinstance(exc, MemoryError) or any(s in text for s in ("out of memory", "cannot allocate memory",
+                                                                "bad_alloc", "not enough memory")):
         return out_of_memory()
-    return SwaraError("internal", f"Something went wrong: {exc}", 500)
+    if (isinstance(exc, OSError) and exc.errno == errno.ENOSPC) or "no space left" in text:
+        return disk_full()
+    if isinstance(exc, subprocess.TimeoutExpired):
+        return took_too_long()
+    if isinstance(exc, FileNotFoundError):
+        name = str(exc.filename or "").lower()
+        for tool in _TOOLS:
+            if tool in name or f"'{tool}'" in text:
+                return tool_missing(tool)
+    if isinstance(exc, PermissionError):
+        return no_permission()
+    network = isinstance(exc, (urllib.error.URLError, ConnectionError, TimeoutError))
+    if network or any(h in text for h in _NETWORK_HINTS):
+        return download_failed(type(exc).__name__)
+    if "database is locked" in text:
+        return busy()
+    detail = f"{type(exc).__name__}: {str(exc)[:160]}"
+    return SwaraError("internal", "Something went wrong while working on this. Please try again; if it keeps "
+                      f"happening, restart SwaraStudio. (Details for a helper: {detail})", 500)
