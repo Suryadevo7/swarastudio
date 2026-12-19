@@ -1,0 +1,10 @@
+# Runtime deps of basic-pitch 0.4.0 (installed separately with --no-deps, see CLAUDE.md)
+numpy>=2.4,<2.5
+scipy>=1.17,<1.18
+librosa==0.11.0
+mir-eval>=0.8
+pretty-midi>=0.2.11
+resampy>=0.4.3
+scikit-learn>=1.6
+onnxruntime>=1.32
+typing-extensions

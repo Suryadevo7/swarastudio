@@ -1,0 +1,15 @@
+data/
+!data/.gitkeep
+.venv/
+.venvs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+*.egg-info/
+.DS_Store
