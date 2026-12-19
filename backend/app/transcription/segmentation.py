@@ -50,6 +50,7 @@ class SegParams:
     bridge: float = 0.06  # seconds of off-grid wobble inside a note that does not break it (vibrato)
     min_silence: float = 0.03  # seconds of unvoiced frames that split notes
     dip_ratio: float = 0.5  # loudness below this fraction of the peaks on BOTH sides = a dip (re-attack)
+    min_meend: float = 0.10  # seconds: shorter one-way slides are ordinary note changes, not flagged
 
 
 def nearest_allowed(cents: np.ndarray, allowed: Iterable[int] | None) -> np.ndarray:
@@ -169,6 +170,7 @@ def segment(
 
     min_sil = max(1, int(round(params.min_silence / hop)))
     notes = _absorb_oscillation(notes, voiced, times, hop, min_sil)
+    notes = _absorb_passing(notes, voiced, times, hop, min_sil)
 
     # attach voiced transitions (glides/oscillations) to the preceding note
     for k, note in enumerate(notes):
@@ -188,7 +190,9 @@ def segment(
         if j > a and voiced[a:j].any():
             trace = cents[a:j]
             if np.nanmax(np.abs(trace - note.semitone * 100.0)) > params.tolerance:
-                note.ornament = _classify_ornament(np.concatenate([[note.semitone * 100.0], trace]))
+                kind = _classify_ornament(np.concatenate([[note.semitone * 100.0], trace]))
+                if kind == "gamaka" or (j - a) * hop >= params.min_meend:
+                    note.ornament = kind
                 note.end = float(times[min(j, n - 1)])
                 note.pitch_trace.extend(float(x) for x in trace)
     return notes
@@ -219,6 +223,48 @@ def _absorb_oscillation(notes: list[Note], voiced: np.ndarray, times: np.ndarray
             if prev is not None and n.semitone in pitches and _continuous(voiced, idx(prev.end), idx(n.start), min_sil):
                 continue
         out.append(n)
+    return out
+
+
+def _absorb_passing(notes: list[Note], voiced: np.ndarray, times: np.ndarray, hop: float, min_sil: int,
+                    sweep: float = 50.0) -> list[Note]:
+    """Drop short "notes" that are only a slow slide (meend) passing through intermediate pitches.
+
+    A passing note lies strictly between the main notes before and after it, the voice never stops, and
+    its pitch keeps moving (it sweeps at least `sweep` cents in the slide's direction). Short notes that
+    hold still (fast sung passages) are kept. The slide then becomes the previous note's ornament.
+    """
+    idx = lambda t: int(round((t - times[0]) / hop))  # noqa: E731
+    out: list[Note] = []
+    i = 0
+    while i < len(notes):
+        n = notes[i]
+        if not n.short or not out or out[-1].short:
+            out.append(n)
+            i += 1
+            continue
+        j = i
+        while j < len(notes) and notes[j].short:
+            j += 1
+        prev, nxt = out[-1], notes[j] if j < len(notes) else None
+        run = notes[i:j]
+        ok = nxt is not None and _continuous(voiced, idx(prev.end), idx(nxt.start), min_sil)
+        if ok and nxt is not None:
+            direction = np.sign(nxt.semitone - prev.semitone)
+            lo, hi = sorted((prev.semitone, nxt.semitone))
+            semis = [m.semitone for m in run]
+            ok = direction != 0 and all(lo < s < hi for s in semis) \
+                and all(np.sign(b - a) == direction for a, b in zip([prev.semitone, *semis], semis, strict=False))
+            if ok:  # the pitch keeps moving: the whole run sweeps ~`sweep` cents per passing note
+                tr = np.concatenate([np.array(m.pitch_trace) for m in run])
+                tr = tr[np.isfinite(tr)]
+                ok = len(tr) >= 3 and (tr[-1] - tr[0]) * direction >= sweep * len(run) * 0.8 \
+                    and float(np.median(np.abs(np.diff(tr)))) >= 6.0 * hop / 0.01  # moving, not held
+        if ok:
+            i = j  # skip the passing notes; the transition is attached to `prev` below
+        else:
+            out.extend(run)
+            i = j
     return out
 
 

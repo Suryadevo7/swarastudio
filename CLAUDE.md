@@ -80,3 +80,26 @@ Separation model weights have mixed or unclear licences: personal local use only
   and memory is bounded. audio-separator's per-chunk normalisation is limited to clipping only.
 - Mixer timeline is a custom canvas (wavesurfer.js is bound to one media element; we play N stems
   sample-synced through Web Audio). wavesurfer.js is used for static waveforms. Phones decode at 24 kHz to save memory.
+
+## Swara transcription decisions (Phase 5)
+- **Melakartas are generated** from the chakra rule (1–36 M1, 37–72 M2; chakra → R/G, position → D/N); the
+  72 standard names are a list. Thaats, popular janya ragas and custom ragas ("arohanam / avarohanam" text, Carnatic
+  numbers, Hindustani komal/tivra, syllables, octave marks) live in `transcription/ragas.py`.
+- **Carnatic variant names follow the raga** (pitch 2 is G1 in R1G1 ragas, R2 otherwise; likewise R3, N1, D3).
+  With "all 12 notes" the default names S R1 R2 G2 G3 M1 M2 P D1 D2 N2 N3 are used.
+- **Markers in every script**: Carnatic numbers as plain digits; Hindustani komal = underline, tivra = ॑ in
+  Devanagari / ' elsewhere; octave = real dots in the UI and PDF; in plain text "." after = lower, "˙" after = upper.
+  `parse_swaras` reads the plain-text form back (tested round trip).
+- **Scale suggestions**: duration-weighted pitch-class histogram; score = share on scale − 0.35 × share of scale notes
+  never sung; identical note sets are merged (Mela 29 = Bilaval = Shankarabharanam). Always worded as suggestions.
+- **Tala layout**: one tala beat = one tracked beat (tempo folded into 60–160 BPM), `subdiv` slots per beat,
+  round-half-up slot snapping; all-rest cycles collapse to one "( music )" row; the user can move sam ±1 beat.
+- **Sa tuning**: an auto-detected Sa is corrected by the singing's global offset (≤30 cents); a manual Sa is kept as is.
+- **Ornaments**: a one-way slide shorter than 0.1 s is a normal note change (not flagged). Slow slides are meend:
+  short "passing notes" are absorbed only if the pitch keeps moving (median ≥ 6 cents/10 ms) through them, so real
+  fast sung passages (brigas) are kept.
+- **torchcrepe determinism**: torchcrepe dithers bins with numpy's global RNG; `crepe_f0` seeds it locally per chunk
+  and restores the state, so pitch tracks (and caches, tests) are reproducible.
+- **Corrections** are stored as a full replacement note list (`swara/<run>/edits.json`); exports use them; "Undo all"
+  deletes the file. Cached exports are cleared on every edit. Cache keys carry `ALGO_VERSION`.
+- PDFs need the Noto fonts: missing fonts are downloaded once, else a friendly error points to the Models page.

@@ -78,5 +78,19 @@ def font_path(name: str) -> Path:
     return get_settings().fonts_dir / f"{name}-Regular.ttf"
 
 
+def require_fonts() -> None:
+    """Make sure the Noto fonts used in PDFs are present (downloading them once if needed)."""
+    from app.audio import models
+    from app.core.errors import SwaraError
+
+    if models.fonts_ready():
+        return
+    try:
+        models.download_fonts()
+    except OSError:
+        raise SwaraError("fonts_missing", "The fonts for PDF files are not downloaded yet. Open 'Models' and "
+                         "press Download (needs internet once).") from None
+
+
 def tmpdir() -> tempfile.TemporaryDirectory[str]:
     return tempfile.TemporaryDirectory()

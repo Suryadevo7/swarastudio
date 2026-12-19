@@ -13,6 +13,11 @@ os.environ["SWARA_HUEY_IMMEDIATE"] = "1"
 os.environ.setdefault("SWARA_FAKE_MODELS", "1")
 os.environ.setdefault("SWARA_CREPE_MODEL", "tiny")
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+# Reuse fonts already downloaded for the app (PDF tests), so tests don't need the network
+_REPO_FONTS = Path(__file__).resolve().parents[2] / "data" / "models" / "fonts"
+if _REPO_FONTS.is_dir():
+    (Path(_TMP) / "models").mkdir(parents=True, exist_ok=True)
+    (Path(_TMP) / "models" / "fonts").symlink_to(_REPO_FONTS, target_is_directory=True)
 
 import numpy as np  # noqa: E402
 import pytest  # noqa: E402

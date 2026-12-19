@@ -65,3 +65,35 @@ test("lyrics: paste and tap to sync", async ({ page }) => {
   const lrc = await page.request.get(page.url().replace(/\/song\/([^/]+).*/, "/api/songs/$1/lyrics.lrc"));
   expect(await lrc.text()).toMatch(/\[00:0\d\.\d\d\]Second line/);
 });
+
+test("swaras: write, switch script, correct a swara, download", async ({ page }) => {
+  test.setTimeout(180_000);
+  await uploadAndOpen(page);
+  const best = page.getByRole("button", { name: /Voice \+ Music \(best quality\)/ });
+  await expect(best.or(page.getByText("🎤 Voice"))).toBeVisible();
+  if (await best.isVisible()) await best.click();
+  await expect(page.getByText("🎤 Voice")).toBeVisible({ timeout: 60_000 });
+  await page.getByRole("link", { name: /Swaras/ }).click();
+  await page.getByLabel("Raga or scale").selectOption("mela:29");
+  await page.getByRole("button", { name: /Write the swaras/ }).click();
+  const notation = page.getByTestId("swara-notation");
+  await expect(notation).toBeVisible({ timeout: 150_000 });
+  await expect(page.getByText("Auto draft: please check by ear.").first()).toBeVisible();
+  await expect(page.getByText(/only suggestions/)).toBeVisible();
+  await expect(page.getByTestId("pitch-contour")).toBeVisible();
+  await expect(notation).toContainText("||");
+
+  await page.getByLabel("Script").selectOption("tamil");
+  await expect(notation).toContainText("ஸ");
+
+  await notation.locator("button:not([disabled])").first().click();
+  await expect(page.getByText("Correct this swara:")).toBeVisible();
+  await page.getByRole("button", { name: /Higher octave/ }).click();
+  await expect(page.getByText("with your corrections")).toBeVisible();
+
+  const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /Text/ }).click()]);
+  expect(download.suggestedFilename()).toMatch(/swaras\.txt$/);
+  const text = Buffer.concat(await (await download.createReadStream()).toArray()).toString("utf-8");
+  expect(text).toContain("Auto draft");
+  expect(text).toContain("||");
+});

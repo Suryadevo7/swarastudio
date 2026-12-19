@@ -8,6 +8,7 @@ import KeyTab from "./KeyTab";
 import StemsTab from "./StemsTab";
 
 const SheetTab = lazy(() => import("./SheetTab"));
+const SwarasTab = lazy(() => import("./SwarasTab"));
 
 const TABS = [
   { path: "", label: "🎚 Stems" },
@@ -47,6 +48,7 @@ export default function SongPage() {
         <Route path="key" element={<KeyTab song={song} />} />
         <Route path="karaoke" element={<KaraokeTab song={song} />} />
         <Route path="sheet" element={<Suspense fallback={<p>Loading…</p>}><SheetTab song={song} /></Suspense>} />
+        <Route path="swaras" element={<Suspense fallback={<p>Loading…</p>}><SwarasTab song={song} /></Suspense>} />
         <Route path="*" element={<p>Coming soon.</p>} />
       </Routes>
     </div>

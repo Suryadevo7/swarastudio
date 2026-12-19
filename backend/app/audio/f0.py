@@ -86,9 +86,15 @@ def crepe_f0(y: np.ndarray, sr: int, model: str | None = None, voicing_threshold
             fs.append(np.full(n_frames, np.nan))
             ps.append(np.zeros(n_frames))
             continue
-        f0, per = tc.predict(torch.tensor(seg)[None], 16000, hop_length=160, fmin=FMIN, fmax=FMAX, model=model,
-                             decoder=tc.decode.viterbi, return_periodicity=True, batch_size=1024, device=device,
-                             pad=True)
+        # torchcrepe dithers bin → Hz with numpy's global RNG; seed it locally so results are reproducible
+        rng_state = np.random.get_state()
+        np.random.seed(i)
+        try:
+            f0, per = tc.predict(torch.tensor(seg)[None], 16000, hop_length=160, fmin=FMIN, fmax=FMAX, model=model,
+                                 decoder=tc.decode.viterbi, return_periodicity=True, batch_size=1024, device=device,
+                                 pad=True)
+        finally:
+            np.random.set_state(rng_state)
         per = tc.filter.median(per, 3)
         fs.append(f0[0].cpu().numpy().astype(np.float64)[:n_frames])
         ps.append(per[0].cpu().numpy().astype(np.float64)[:n_frames])

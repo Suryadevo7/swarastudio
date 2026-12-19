@@ -42,8 +42,20 @@ def test_segmentation_note_accuracy(name: str) -> None:
 
 
 def test_glides_are_flagged() -> None:
-    pred, _ = _segment_case("legato_glides")
-    assert sum(1 for p in pred if p.ornament) >= 5
+    pred, _ = _segment_case("legato_glides")  # quick 80 ms slides: ordinary note changes
+    assert sum(1 for p in pred if p.ornament) <= 2
+    y, _ = mta.synth_voice([(s, 0.75) for s in [0, 4, 7, 4, 0, 5]], 196.0, seed=1, glide_s=0.25)
+    tr = f0mod.track(y, mta.SR)
+    slow = segmentation.segment(tr.times, 1200 * np.log2(tr.f0 / 196.0), energy=tr.energy)
+    assert sum(1 for p in slow if p.ornament == "meend") >= 4  # slow slides are meend
+
+
+def test_fast_sung_passage_is_not_mistaken_for_a_slide() -> None:
+    line = [(0, 0.5), (2, 0.1), (4, 0.1), (5, 0.1), (7, 0.5)]
+    y, _ = mta.synth_voice(line, 196.0, seed=1, glide_s=0.015, vibrato_cents=5)
+    tr = f0mod.track(y, mta.SR)
+    notes = segmentation.segment(tr.times, 1200 * np.log2(tr.f0 / 196.0), energy=tr.energy)
+    assert [n.semitone for n in notes] == [0, 2, 4, 5, 7]
 
 
 def test_segment_pure_gamaka_oscillation() -> None:
